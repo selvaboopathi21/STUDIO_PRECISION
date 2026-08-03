@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio Precision — Professional Content Creation with Clear Accountability</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@700&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#012359;
+    --navy-2:#001944;
+    --slate:#44464f;
+    --slate-2:#515f74;
+    --border:#c4c6d1;
+    --border-soft:rgba(196,198,209,0.3);
+    --bg-1:#f7f9fb;
+    --bg-2:#f2f4f6;
+    --line:#e6e8ea;
+    --cyan:#06b6d4;
+    --green:#10b981;
+    --badge-bg:#d9e2ff;
+    --mono:'JetBrains Mono','Roboto Mono',monospace;
+    --sans:'Inter',system-ui,-apple-system,sans-serif;
+    --r-sm:10px;
+    --r-md:16px;
+    --r-lg:24px;
+    --r-xl:32px;
+    --r-pill:999px;
+    --ease:cubic-bezier(.4,0,.2,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:var(--sans);color:var(--navy);background:linear-gradient(90deg,#f7f9fb,#f7f9fb),linear-gradient(90deg,#fff,#fff);line-height:1.4;}
+  img{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;cursor:pointer;border:none;}
+  .container{max-width:1280px;margin:0 auto;padding:0 40px;}
+  :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px;}
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:100;
+    background:rgba(255,255,255,0.8);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--border-soft);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .logo{font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:1.2px;color:var(--navy);}
+  .nav-links{display:flex;gap:32px;align-items:center;}
+  .nav-links a{font-size:16px;color:var(--slate-2);padding-bottom:2px;position:relative;transition:color .2s var(--ease);}
+  .nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:-2px;height:2px;background:var(--navy);border-radius:var(--r-pill);transition:right .25s var(--ease);}
+  .nav-links a:hover{color:var(--navy);}
+  .nav-links a:hover::after{right:0;}
+  .nav-links a.active{color:var(--navy);font-weight:600;}
+  .nav-links a.active::after{right:0;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;border-radius:var(--r-pill);transition:transform .2s var(--ease),box-shadow .2s var(--ease),background-color .2s var(--ease);}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px -6px rgba(1,35,89,.25);}
+  .btn:active{transform:translateY(0);}
+  .btn-primary{background:var(--green);color:#fff;padding:8px 24px;font-size:16px;box-shadow:0 1px 1px rgba(0,0,0,.05);}
+  .btn-primary:hover{background:#0da271;}
+  .nav .btn-primary{padding:8px 24px;}
+  .hamburger{display:none;background:none;border:none;flex-direction:column;gap:4px;padding:8px;border-radius:var(--r-sm);transition:background .2s var(--ease);}
+  .hamburger:hover{background:var(--bg-2);}
+  .hamburger span{width:22px;height:2px;background:var(--navy);display:block;border-radius:var(--r-pill);}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:48px 40px 0;}
+  .hero-inner{display:flex;gap:40px;align-items:center;justify-content:center;flex-wrap:wrap;max-width:1280px;margin:0 auto;}
+  .hero-copy{flex:1 1 480px;max-width:588px;}
+  .badge{display:inline-flex;background:var(--badge-bg);color:var(--navy-2);font-weight:600;font-size:12px;letter-spacing:.6px;padding:6px 16px;border-radius:var(--r-pill);margin-bottom:16px;}
+  .hero h1{font-weight:400;font-size:clamp(36px,5vw,72px);line-height:1.1;color:var(--navy);margin-bottom:16px;}
+  .hero h1 .accent{color:var(--cyan);}
+  .hero p.lead{font-size:18px;line-height:1.55;color:var(--slate);max-width:576px;margin-bottom:24px;}
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;padding-top:8px;}
+  .btn-outline{border:1px solid var(--navy);color:var(--navy);padding:17px 33px;font-size:18px;background:transparent;transition:background .2s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease);}
+  .btn-outline:hover{background:var(--navy);color:#fff;transform:translateY(-2px);}
+  .hero .btn-primary{padding:16.5px 32px;font-size:18px;}
+
+  .hero-visual{flex:1 1 420px;max-width:596px;display:flex;justify-content:center;position:relative;}
+  .glow{position:absolute;width:256px;height:256px;right:-48px;top:-32px;background:rgba(6,182,212,.15);filter:blur(32px);border-radius:var(--r-xl);}
+  .status-card{position:relative;transform:rotate(3deg);background:#fff;border:1px solid var(--border);border-radius:var(--r-lg);padding:20px;width:100%;max-width:588px;box-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);transition:transform .3s var(--ease),box-shadow .3s var(--ease);}
+  .status-card:hover{transform:rotate(0deg) translateY(-4px);box-shadow:0 28px 34px -8px rgba(0,0,0,.14),0 10px 14px -6px rgba(0,0,0,.12);}
+  .status-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:17px;margin-bottom:16px;}
+  .status-head h3{font-family:var(--mono);font-size:16px;color:var(--navy);}
+  .pill{background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2);color:var(--green);font-size:12px;padding:4px 12px;border-radius:var(--r-pill);}
+  .phase-row{display:flex;gap:16px;align-items:center;padding:14px;border-radius:var(--r-md);margin-bottom:16px;transition:transform .2s var(--ease);}
+  .phase-row:hover{transform:translateX(4px);}
+  .phase-row.done{background:rgba(1,35,89,.05);border:1px solid rgba(1,35,89,.1);}
+  .phase-row.active{background:rgba(6,182,212,.05);border-left:4px solid var(--cyan);box-shadow:0 4px 6px -1px rgba(0,0,0,.1);}
+  .phase-row.pending{background:var(--bg-2);border:1px solid var(--border);opacity:.5;}
+  .dot{width:20px;height:20px;border-radius:50%;background:var(--navy);flex-shrink:0;}
+  .dot.cyan-ring{width:24px;height:24px;border:2px solid var(--cyan);display:flex;align-items:center;justify-content:center;flex-shrink:0;background:transparent;}
+  .dot.cyan-ring i{width:8px;height:8px;border-radius:50%;background:var(--cyan);}
+  .dot.grey{width:20px;height:20px;border-radius:50%;border:2px solid var(--border);background:#fff;flex-shrink:0;}
+  .phase-info{flex:1;min-width:0;}
+  .phase-info .t1{font-weight:700;font-size:14px;color:var(--navy);}
+  .phase-row.pending .phase-info .t1{color:var(--slate-2);}
+  .phase-info .t2{font-size:12px;color:var(--slate-2);font-style:italic;}
+  .phase-info .t2.plain{font-style:normal;}
+  .bar{height:6px;border-radius:var(--r-pill);background:#eceef0;overflow:hidden;margin-top:6px;}
+  .bar i{display:block;height:100%;width:75%;background:var(--cyan);border-radius:var(--r-pill);}
+  .phase-amt{font-family:var(--mono);font-size:12px;color:var(--navy);white-space:nowrap;}
+  .phase-amt.grey{color:var(--slate-2);}
+
+  /* ---------- STATS ---------- */
+  .stats{background:var(--bg-2);border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft);padding:33px 40px;}
+  .stats-grid{display:flex;gap:24px;max-width:1200px;margin:0 auto;flex-wrap:wrap;justify-content:center;}
+  .stat-card{flex:1 1 200px;background:#fff;border:1px solid var(--border-soft);border-radius:var(--r-lg);padding:20px;text-align:center;box-shadow:0 0 10px rgba(1,35,89,.05);transition:transform .25s var(--ease),box-shadow .25s var(--ease);}
+  .stat-card:hover{transform:translateY(-6px);box-shadow:0 16px 24px -8px rgba(1,35,89,.15);}
+  .stat-icon{font-size:28px;margin-bottom:8px;}
+  .stat-num{font-weight:700;font-size:32px;color:var(--navy);letter-spacing:-.32px;}
+  .stat-label{font-weight:600;font-size:12px;color:var(--slate-2);letter-spacing:.6px;text-transform:uppercase;margin-top:2px;}
+
+  /* ---------- PROCESS (visual flow diagram) ---------- */
+  .process{background:var(--bg-1);padding:96px 40px;}
+  .process-head{max-width:768px;margin:0 auto 56px;text-align:center;}
+  .process-head h2{font-weight:700;font-size:32px;color:var(--navy);letter-spacing:-.32px;margin-bottom:16px;}
+  .process-head p{font-size:18px;color:var(--slate);}
+
+  .flow{max-width:1240px;margin:0 auto;display:flex;align-items:stretch;justify-content:center;gap:0;flex-wrap:nowrap;}
+  .flow-node{display:flex;flex-direction:column;align-items:center;text-align:center;width:200px;flex-shrink:0;}
+  .flow-icon{width:88px;height:88px;border-radius:var(--r-xl);background:#fff;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:0 10px 20px -8px rgba(1,35,89,.15);position:relative;transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s var(--ease);}
+  .flow-node:hover .flow-icon{transform:translateY(-6px) scale(1.04);box-shadow:0 16px 26px -8px rgba(1,35,89,.25);border-color:var(--cyan);}
+  .flow-node.done .flow-icon{background:var(--navy);border-color:var(--navy);color:#fff;}
+  .flow-node.milestone .flow-icon{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 0 0 6px rgba(16,185,129,.12),0 14px 22px -8px rgba(16,185,129,.35);}
+  .flow-node.milestone .flow-icon{width:100px;height:100px;font-size:40px;}
+  .flow-step-num{position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-family:var(--mono);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg-1);}
+  .flow-node.milestone .flow-step-num{background:var(--green);}
+  .flow-title{font-weight:700;font-size:15px;color:var(--navy);margin-top:16px;}
+  .flow-sub{font-size:12px;color:var(--slate-2);margin-top:4px;line-height:1.35;}
+  .flow-badge{margin-top:10px;font-family:var(--mono);font-size:10px;letter-spacing:.4px;padding:4px 10px;border-radius:var(--r-pill);white-space:nowrap;}
+  .flow-badge.grey{background:var(--bg-2);color:var(--slate-2);border:1px solid var(--border);}
+  .flow-badge.cyan{background:rgba(6,182,212,.1);color:#0891a8;border:1px solid rgba(6,182,212,.25);}
+  .flow-badge.green{background:rgba(16,185,129,.12);color:var(--green);border:1px solid rgba(16,185,129,.3);}
+  .flow-connector{flex:1 1 40px;display:flex;align-items:center;justify-content:center;min-width:24px;max-width:64px;align-self:flex-start;margin-top:44px;}
+  .flow-connector svg{width:100%;overflow:visible;display:block;}
+  .flow-connector path{stroke:var(--border);stroke-width:2.5;fill:none;stroke-dasharray:6 6;}
+  .flow-connector.active path{stroke:var(--cyan);}
+
+  /* stacked detail row underneath the diagram: light on text, on purpose */
+  .flow-details{max-width:1240px;margin:56px auto 0;display:grid;grid-template-columns:repeat(5,1fr);gap:16px;}
+  .flow-detail-card{background:#fff;border:1px solid var(--border-soft);border-radius:var(--r-md);padding:14px;transition:transform .2s var(--ease),box-shadow .2s var(--ease),border-color .2s var(--ease);}
+  .flow-detail-card:hover{transform:translateY(-4px);box-shadow:0 12px 20px -8px rgba(1,35,89,.15);border-color:var(--cyan);}
+  .flow-detail-card .eyebrow{font-weight:600;font-size:10px;letter-spacing:.6px;color:var(--slate-2);text-transform:uppercase;margin-bottom:6px;}
+  .flow-detail-card p{font-size:12.5px;color:var(--slate);line-height:1.4;}
+
+  @media (max-width:1080px){
+    .flow{flex-wrap:wrap;gap:32px;}
+    .flow-connector{display:none;}
+    .flow-node{width:140px;}
+    .flow-details{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:520px){
+    .flow-details{grid-template-columns:1fr;}
+  }
+
+  /* ---------- PORTFOLIO ---------- */
+  .gallery{padding:80px 40px;max-width:1280px;margin:0 auto;}
+  .gallery-head{max-width:640px;margin:0 auto 48px;text-align:center;}
+  .gallery-head h2{font-weight:700;font-size:32px;color:var(--navy);margin-bottom:12px;letter-spacing:-.32px;}
+  .gallery-head p{font-size:16px;color:var(--slate);}
+  .port-tracks{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+  .port-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px;}
+  .port-icon{font-size:24px;width:48px;height:48px;border-radius:var(--r-md);background:var(--bg-2);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .port-head h3{font-size:18px;color:var(--navy);margin-bottom:4px;}
+  .port-head p{font-size:13px;color:var(--slate-2);line-height:1.4;}
+  .port-grid{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:120px;gap:12px;}
+  .port-tile{position:relative;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--border);transition:box-shadow .25s var(--ease),transform .25s var(--ease);}
+  .port-tile:hover{transform:translateY(-4px);box-shadow:0 14px 22px -8px rgba(1,35,89,.2);}
+  .port-tile.large{grid-column:1 / 3;grid-row:span 2;}
+  .port-tile img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:transform .5s var(--ease);}
+  .port-tile:hover img{transform:scale(1.08);}
+  .port-tag{position:absolute;left:10px;bottom:10px;background:rgba(1,35,89,.85);color:#fff;font-size:11px;font-weight:600;padding:5px 12px;border-radius:var(--r-pill);letter-spacing:.2px;}
+  @media (max-width:900px){
+    .port-tracks{grid-template-columns:1fr;gap:32px;}
+  }
+
+  /* ---------- FORM / PAYMENT DEMO ---------- */
+  .form-section{background:#fff;padding:96px 40px;border-top:1px solid var(--border-soft);}
+  .form-wrap{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;}
+  .form-head h2{font-weight:700;font-size:32px;color:var(--navy);letter-spacing:-.32px;margin-bottom:12px;}
+  .form-head p{color:var(--slate);font-size:16px;margin-bottom:24px;}
+  .form-note{background:var(--bg-2);border:1px solid var(--border-soft);border-radius:var(--r-md);padding:16px;font-size:14px;color:var(--slate-2);margin-bottom:16px;}
+  .form-note strong{color:var(--navy);}
+  .process-mini{background:var(--bg-1);border:1px solid var(--border);border-radius:var(--r-md);padding:20px;}
+  .process-mini h3{font-size:16px;color:var(--navy);margin-bottom:12px;}
+  .process-mini ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+  .process-mini li{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--slate);}
+  .process-mini .mini-dot{width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-family:var(--mono);font-size:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+
+  form.contact-form{background:var(--bg-1);border:1px solid var(--border);border-radius:var(--r-lg);padding:32px;}
+  .field{margin-bottom:18px;}
+  .field label{display:block;font-size:13px;font-weight:600;color:var(--navy);margin-bottom:6px;}
+  .field input,.field textarea{width:100%;border:1px solid var(--border);border-radius:var(--r-sm);padding:12px 14px;font-size:15px;font-family:inherit;color:var(--navy);background:#fff;transition:border-color .2s var(--ease),box-shadow .2s var(--ease);}
+  .field textarea{min-height:100px;resize:vertical;}
+  .field input:hover,.field textarea:hover{border-color:var(--slate-2);}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 4px rgba(6,182,212,.12);}
+  .field .hint{font-size:12px;color:var(--slate-2);margin-top:4px;}
+  .submit-btn{width:100%;background:var(--green);color:#fff;padding:16px;border-radius:var(--r-pill);font-size:16px;font-weight:700;transition:background .2s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease);}
+  .submit-btn:hover:not(:disabled){background:#0da271;transform:translateY(-2px);box-shadow:0 10px 20px -6px rgba(16,185,129,.4);}
+  .submit-btn:disabled{opacity:.6;cursor:not-allowed;}
+  .form-msg{margin-top:14px;font-size:14px;padding:12px;border-radius:var(--r-sm);display:none;}
+  .form-msg.success{display:block;background:rgba(16,185,129,.1);color:var(--green);border:1px solid rgba(16,185,129,.2);}
+  .form-msg.error{display:block;background:rgba(220,38,38,.08);color:#dc2626;border:1px solid rgba(220,38,38,.2);}
+
+  /* ---------- CTA ---------- */
+  .cta{background:var(--navy);padding:96px 40px;text-align:center;color:#fff;}
+  .cta h2{font-weight:700;font-size:clamp(28px,4vw,48px);letter-spacing:-.96px;margin-bottom:24px;}
+  .cta p{color:#8da5e2;font-size:18px;max-width:672px;margin:0 auto 24px;}
+  .cta-actions{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;padding-top:24px;}
+  .cta .btn-primary{padding:17px 40px;font-size:20px;box-shadow:0 10px 15px -3px rgba(0,0,0,.1);}
+  .cta .btn-outline-light{border:1px solid rgba(255,255,255,.3);color:#fff;padding:17px 41px;font-size:20px;border-radius:var(--r-pill);background:transparent;transition:background .2s var(--ease),transform .2s var(--ease);}
+  .cta .btn-outline-light:hover{background:rgba(255,255,255,.12);transform:translateY(-2px);}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--bg-2);border-top:1px solid var(--border);padding:33px 40px 32px;}
+  .footer-inner{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:24px;}
+  .footer-logo{font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.6px;color:var(--navy);margin-bottom:8px;}
+  .footer-copy{color:var(--slate);font-size:16px;max-width:384px;}
+  .footer-links{display:flex;gap:32px;flex-wrap:wrap;}
+  .footer-links a{color:var(--slate);font-size:16px;position:relative;transition:color .2s var(--ease);}
+  .footer-links a::after{content:"";position:absolute;left:0;right:100%;bottom:-2px;height:1px;background:var(--navy);transition:right .25s var(--ease);}
+  .footer-links a:hover{color:var(--navy);}
+  .footer-links a:hover::after{right:0;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:900px){
+    .form-wrap{grid-template-columns:1fr;}
+  }
+  @media (max-width:860px){
+    .nav-links{display:none;}
+    .hamburger{display:flex;}
+  }
+  @media (max-width:640px){
+    .container,.hero,.stats,.process,.gallery,.form-section,.cta,footer{padding-left:20px;padding-right:20px;}
+    .hero h1{font-size:36px;line-height:1.2;}
+    .status-card{transform:none;}
+    .flow-icon{width:72px;height:72px;font-size:28px;}
+    .flow-node.milestone .flow-icon{width:82px;height:82px;font-size:32px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <div class="logo">STUDIO_PRECISION</div>
+    <nav class="nav-links">
+      <a href="#" class="active">Services</a>
+      <a href="#process">Process</a>
+      <a href="#gallery">Portfolio</a>
+      <a href="#get-started">Contact</a>
+    </nav>
+    <a href="#get-started" class="btn btn-primary">Start Project</a>
+    <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <span class="badge">Milestone-Tracked Delivery</span>
+        <h1>Professional Content Creation with <span class="accent">Clear Accountability</span> at Every Step</h1>
+        <p class="lead">From concept to final delivery, every phase is tracked, reviewed, and signed off — so you always know exactly where your project stands.</p>
+        <div class="hero-actions">
+          <a href="#get-started" class="btn btn-primary">Start Project →</a>
+          <a href="#gallery" class="btn btn-outline">View Portfolio</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="glow"></div>
+        <div class="status-card">
+          <div class="status-head">
+            <h3>ACTIVE_PROJECT_STATUS</h3>
+            <span class="pill">OPERATIONAL</span>
+          </div>
+          <div class="phase-row done">
+            <div class="dot"></div>
+            <div class="phase-info">
+              <div class="t1">Phase 1: Project Scope</div>
+              <div class="t2">Completed - Dec 14</div>
+            </div>
+            <div class="phase-amt">✓ SIGNED OFF</div>
+          </div>
+          <div class="phase-row active">
+            <div class="dot cyan-ring"><i></i></div>
+            <div class="phase-info">
+              <div class="t1">Phase 2: Video Post-Production</div>
+              <div class="bar"><i></i></div>
+            </div>
+            <div class="phase-amt">75% IN PROGRESS</div>
+          </div>
+          <div class="phase-row pending">
+            <div class="dot grey"></div>
+            <div class="phase-info">
+              <div class="t1">Phase 3: Final Delivery</div>
+              <div class="t2 plain">Awaiting Milestone 2</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-icon">🎬</div><div class="stat-num">800+</div><div class="stat-label">Videos Delivered</div></div>
+      <div class="stat-card"><div class="stat-icon">🌍</div><div class="stat-num">150+</div><div class="stat-label">Global Clients</div></div>
+      <div class="stat-card"><div class="stat-icon">⏱️</div><div class="stat-num">98%</div><div class="stat-label">On-time Rate</div></div>
+      <div class="stat-card"><div class="stat-icon">✅</div><div class="stat-num">2000+</div><div class="stat-label">Projects Completed</div></div>
+    </div>
+  </section>
+
+  <!-- START PROJECT (moved near top: high-intent action before people stop scrolling) -->
+  <section class="form-section" id="get-started">
+    <div class="form-wrap">
+      <div>
+        <div class="form-head">
+          <h2>Start Your Project</h2>
+          <p>Tell us about your project below. We'll get back to you within one business day with a scoped proposal and milestone schedule.</p>
+        </div>
+        <div class="form-note">
+          <strong>Missed something?</strong> If your requirement doesn't fit neatly into the fields, just add as much detail as you can in "Service Requirement" — budget range, deadline, reference links, file formats, or anything else. We'll follow up if we need more information before scoping the milestone plan.
+        </div>
+        <div class="process-mini">
+          <h3>What happens next</h3>
+          <ul>
+            <li><span class="mini-dot">1</span> We confirm scope &amp; timeline</li>
+            <li><span class="mini-dot">2</span> You get real-time progress updates</li>
+            <li><span class="mini-dot">3</span> Core work is reviewed &amp; locked</li>
+            <li><span class="mini-dot">4</span> Final polish and QC pass</li>
+            <li><span class="mini-dot">5</span> Delivery + 30-day support</li>
+          </ul>
+        </div>
+      </div>
+
+      <form class="contact-form" id="leadForm">
+        <div class="field">
+          <label for="f-name">Full Name *</label>
+          <input type="text" id="f-name" name="name" required autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="f-email">Email *</label>
+          <input type="email" id="f-email" name="email" required autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="f-phone">Phone / Contact Number *</label>
+          <input type="tel" id="f-phone" name="phone" required autocomplete="tel">
+        </div>
+        <div class="field">
+          <label for="f-service">Service Requirement *</label>
+          <textarea id="f-service" name="service" required placeholder="Describe your project: type of content, scope, deadline, budget range, reference links, deliverable formats, and anything else we should know."></textarea>
+          <div class="hint">Please be as specific as possible — this helps us scope milestones accurately.</div>
+        </div>
+        <button type="submit" class="submit-btn" id="submitBtn">Submit Request</button>
+        <div class="form-msg" id="formMsg"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- PROCESS: visual flow diagram, minimal text -->
+  <section class="process" id="process">
+    <div class="process-head">
+      <h2>Our Process, at a Glance</h2>
+      <p>Five tracked phases, one continuous flow — no hidden steps, no surprises.</p>
+    </div>
+
+    <div class="flow">
+      <div class="flow-node done">
+        <div class="flow-icon">🧭<span class="flow-step-num">1</span></div>
+        <div class="flow-title">Confirmation</div>
+        <div class="flow-sub">Scope &amp; timeline locked</div>
+        <span class="flow-badge grey">Day 0–1</span>
+      </div>
+      <div class="flow-connector"><svg viewBox="0 0 64 4" preserveAspectRatio="none"><path d="M0,2 L64,2"/></svg></div>
+
+      <div class="flow-node">
+        <div class="flow-icon">⚙️<span class="flow-step-num">2</span></div>
+        <div class="flow-title">Execution</div>
+        <div class="flow-sub">Daily check-ins</div>
+        <span class="flow-badge cyan">● Live updates</span>
+      </div>
+      <div class="flow-connector active"><svg viewBox="0 0 64 4" preserveAspectRatio="none"><path d="M0,2 L64,2"/></svg></div>
+
+      <div class="flow-node milestone">
+        <div class="flow-icon">🔒<span class="flow-step-num">3</span></div>
+        <div class="flow-title">Quality Lock</div>
+        <div class="flow-sub">Core work reviewed &amp; approved</div>
+        <span class="flow-badge green">Critical milestone</span>
+      </div>
+      <div class="flow-connector"><svg viewBox="0 0 64 4" preserveAspectRatio="none"><path d="M0,2 L64,2"/></svg></div>
+
+      <div class="flow-node">
+        <div class="flow-icon">🎛️<span class="flow-step-num">4</span></div>
+        <div class="flow-title">Refinement</div>
+        <div class="flow-sub">Polish &amp; QC pass</div>
+        <span class="flow-badge grey">Stable build</span>
+      </div>
+      <div class="flow-connector"><svg viewBox="0 0 64 4" preserveAspectRatio="none"><path d="M0,2 L64,2"/></svg></div>
+
+      <div class="flow-node done">
+        <div class="flow-icon">🚀<span class="flow-step-num">5</span></div>
+        <div class="flow-title">Delivery</div>
+        <div class="flow-sub">Handover + 30-day support</div>
+        <span class="flow-badge green">Complete</span>
+      </div>
+    </div>
+
+    <div class="flow-details">
+      <div class="flow-detail-card">
+        <div class="eyebrow">Phase 01</div>
+        <p>Strategy session to define scope, timeline, and deliverables.</p>
+      </div>
+      <div class="flow-detail-card">
+        <div class="eyebrow">Phase 02</div>
+        <p>Consistent updates keep you aligned with progress in real time.</p>
+      </div>
+      <div class="flow-detail-card" style="border-color:rgba(16,185,129,.4)">
+        <div class="eyebrow" style="color:var(--green)">Phase 03</div>
+        <p>Deep review of the core deliverable before final refinement begins.</p>
+      </div>
+      <div class="flow-detail-card">
+        <div class="eyebrow">Phase 04</div>
+        <p>Final polish, color grading or responsiveness testing, and QC pass.</p>
+      </div>
+      <div class="flow-detail-card">
+        <div class="eyebrow">Phase 05</div>
+        <p>Full asset handover, plus 30 days of accountable post-launch support.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section class="gallery" id="gallery">
+    <div class="gallery-head">
+      <h2>What We Actually Build</h2>
+      <p>Two crafts, one accountable process — reels, edits &amp; motion from our editor; sites and product builds from our dev side.</p>
+    </div>
+    <div class="port-tracks">
+
+      <div class="port-track">
+        <div class="port-head">
+          <span class="port-icon">🎬</span>
+          <div>
+            <h3>Reels, Editing &amp; Motion</h3>
+            <p>Instagram reel edits, page management, and short-form animation.</p>
+          </div>
+        </div>
+        <div class="port-grid">
+          <div class="port-tile large">
+            <img src="./images/reels.jpg" alt="Reel editing timeline on screen">
+            <span class="port-tag">Reel Edit</span>
+          </div>
+          <div class="port-tile">
+            <img src="./images/sm.jpg" alt="Instagram content grid layout">
+            <span class="port-tag">IG Content</span>
+          </div>
+          <div class="port-tile">
+            <img src="./images/animation.jpg" alt="Motion graphics still frame">
+            <span class="port-tag">Animation</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="port-track">
+        <div class="port-head">
+          <span class="port-icon">💻</span>
+          <div>
+            <h3>Web Development</h3>
+            <p>Sites, dashboards, and product builds from our two-person dev team.</p>
+          </div>
+        </div>
+        <div class="port-grid">
+          <div class="port-tile large">
+            <img src="./images/web.jpg" alt="Web project on a laptop screen">
+            <span class="port-tag">Web Build</span>
+          </div>
+          <div class="port-tile">
+            <img src="https://picsum.photos/id/0/700/500" alt="Dashboard interface on screen">
+            <span class="port-tag">Dashboard</span>
+          </div>
+          <div class="port-tile">
+            <img src="https://picsum.photos/id/60/700/500" alt="Product landing page mockup">
+            <span class="port-tag">Product Site</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- CTA -->
+  <section class="cta">
+    <h2>Ready for Accountable Partnership?</h2>
+    <p>Skip the guesswork. Our milestone-tracked system keeps your project moving and every phase reviewed.</p>
+    <div class="cta-actions">
+      <a href="#get-started" class="btn btn-primary">Start Your Project</a>
+      <a href="#get-started" class="btn-outline-light">Schedule a Call</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">STUDIO_PRECISION</div>
+      <div class="footer-copy">© 2024 Studio Precision. All rights reserved.<br>Accountability in every frame and pixel.</div>
+    </div>
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Contact Support</a>
+      <a href="#">Client Portal</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ---- CRITICAL: Google Apps Script endpoint ----
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzxFHs08bX_sZml29C_IxSbkV7-VQ3TNX5irZ3PUoGsSLMxmGDlAHvtjXfJ5yp0Am1Dag/exec";
+
+  const form = document.getElementById('leadForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const formMsg = document.getElementById('formMsg');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const name = document.getElementById('f-name').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    const phone = document.getElementById('f-phone').value.trim();
+    const service = document.getElementById('f-service').value.trim();
+
+    if (!name || !email || !phone || !service) {
+      showMessage('error', 'Please fill in all required fields.');
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting...';
+    formMsg.style.display = 'none';
+
+    // Build the URL exactly this way — required for file:// + no-cors GET requests
+    const params = new URLSearchParams({
+      name: name,
+      email: email,
+      phone: phone,
+      service: service
+    });
+    const url = SCRIPT_URL + "?" + params.toString();
+
+    fetch(url, { method: "GET", mode: "no-cors" })
+      .then(function () {
+        showSuccess();
+      })
+      .catch(function () {
+        showError();
+      });
+  });
+
+  function showSuccess() {
+    showMessage('success', "Thanks! Your request has been submitted. We'll be in touch within one business day.");
+    form.reset();
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Submit Request';
+  }
+
+  function showError() {
+    showMessage('error', "Something went wrong sending your request. Please try again or email us directly.");
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Submit Request';
+  }
+
+  function showMessage(type, text) {
+    formMsg.className = 'form-msg ' + type;
+    formMsg.textContent = text;
+    formMsg.style.display = 'block';
+  }
+
+  // ---- Mobile nav toggle ----
+  const hamburger = document.querySelector('.hamburger');
+  const navLinks = document.querySelector('.nav-links');
+  hamburger.addEventListener('click', function () {
+    const isOpen = navLinks.style.display === 'flex';
+    navLinks.style.display = isOpen ? 'none' : 'flex';
+    navLinks.style.flexDirection = 'column';
+    navLinks.style.position = 'absolute';
+    navLinks.style.top = '64px';
+    navLinks.style.left = '0';
+    navLinks.style.right = '0';
+    navLinks.style.background = '#fff';
+    navLinks.style.padding = '16px 20px';
+    navLinks.style.borderBottom = '1px solid var(--border)';
+  });
+</script>
+</body>
+</html>
