@@ -193,10 +193,11 @@
   form.contact-form{background:var(--bg-1);border:1px solid var(--border);border-radius:var(--r-lg);padding:32px;}
   .field{margin-bottom:18px;}
   .field label{display:block;font-size:13px;font-weight:600;color:var(--navy);margin-bottom:6px;}
-  .field input,.field textarea{width:100%;border:1px solid var(--border);border-radius:var(--r-sm);padding:12px 14px;font-size:15px;font-family:inherit;color:var(--navy);background:#fff;transition:border-color .2s var(--ease),box-shadow .2s var(--ease);}
+  .field input,.field textarea,.field select{width:100%;border:1px solid var(--border);border-radius:var(--r-sm);padding:12px 14px;font-size:15px;font-family:inherit;color:var(--navy);background:#fff;transition:border-color .2s var(--ease),box-shadow .2s var(--ease);}
+  .field select{appearance:none;background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23515f74'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z' clip-rule='evenodd'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:18px;padding-right:40px;}
   .field textarea{min-height:100px;resize:vertical;}
-  .field input:hover,.field textarea:hover{border-color:var(--slate-2);}
-  .field input:focus,.field textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 4px rgba(6,182,212,.12);}
+  .field input:hover,.field textarea:hover,.field select:hover{border-color:var(--slate-2);}
+  .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 4px rgba(6,182,212,.12);}
   .field .hint{font-size:12px;color:var(--slate-2);margin-top:4px;}
   .submit-btn{width:100%;background:var(--green);color:#fff;padding:16px;border-radius:var(--r-pill);font-size:16px;font-weight:700;transition:background .2s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease);}
   .submit-btn:hover:not(:disabled){background:#0da271;transform:translateY(-2px);box-shadow:0 10px 20px -6px rgba(16,185,129,.4);}
@@ -325,7 +326,7 @@
           <p>Tell us about your project below. We'll get back to you within one business day with a scoped proposal and milestone schedule.</p>
         </div>
         <div class="form-note">
-          <strong>Missed something?</strong> If your requirement doesn't fit neatly into the fields, just add as much detail as you can in "Service Requirement" — budget range, deadline, reference links, file formats, or anything else. We'll follow up if we need more information before scoping the milestone plan.
+          <strong>Missed something?</strong> If your requirement doesn't fit neatly into the fields, just add as much detail as you can in "Project Description" — budget range, deadline, reference links, file formats, or anything else. We'll follow up if we need more information before scoping the milestone plan.
         </div>
         <div class="process-mini">
           <h3>What happens next</h3>
@@ -353,8 +354,20 @@
           <input type="tel" id="f-phone" name="phone" required autocomplete="tel">
         </div>
         <div class="field">
-          <label for="f-service">Service Requirement *</label>
-          <textarea id="f-service" name="service" required placeholder="Describe your project: type of content, scope, deadline, budget range, reference links, deliverable formats, and anything else we should know."></textarea>
+          <label for="f-service-type">Service Type *</label>
+          <select id="f-service-type" name="serviceType" required>
+            <option value="" disabled selected>Select a service…</option>
+            <option value="Reel Editing">Reel Editing</option>
+            <option value="Instagram Page Management">Instagram Page Management</option>
+            <option value="Motion Graphics / Animation">Motion Graphics / Animation</option>
+            <option value="Web Development">Web Development</option>
+            <option value="Dashboard / Product Build">Dashboard / Product Build</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-description">Project Description *</label>
+          <textarea id="f-description" name="description" required placeholder="Describe your project: scope, deadline, budget range, reference links, deliverable formats, and anything else we should know."></textarea>
           <div class="hint">Please be as specific as possible — this helps us scope milestones accurately.</div>
         </div>
         <button type="submit" class="submit-btn" id="submitBtn">Submit Request</button>
@@ -535,10 +548,11 @@
     const name = document.getElementById('f-name').value.trim();
     const email = document.getElementById('f-email').value.trim();
     const phone = document.getElementById('f-phone').value.trim();
-    const service = document.getElementById('f-service').value.trim();
+    const serviceType = document.getElementById('f-service-type').value.trim();
+    const description = document.getElementById('f-description').value.trim();
 
-    if (!name || !email || !phone || !service) {
-      showMessage('error', 'Please fill in all required fields.');
+    if (!name || !email || !phone || !serviceType || !description) {
+      showMessage('error', 'Please fill in all required fields, including Service Type.');
       return;
     }
 
@@ -547,11 +561,13 @@
     formMsg.style.display = 'none';
 
     // Build the URL exactly this way — required for file:// + no-cors GET requests
+    // NOTE: sends "service" (-> Service Type column) and "description" (-> Project Description column)
     const params = new URLSearchParams({
       name: name,
       email: email,
       phone: phone,
-      service: service
+      service: serviceType,
+      project: description
     });
     const url = SCRIPT_URL + "?" + params.toString();
 
